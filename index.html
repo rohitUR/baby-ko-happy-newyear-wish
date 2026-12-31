@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Memory Museum — Rohit & Bebu</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0a09; color: #f7efe6; font-family: system-ui, -apple-system, sans-serif; }
+    #scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    .hud { position: fixed; z-index: 10; pointer-events: none; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pill { pointer-events: auto; background: rgba(20, 15, 13, 0.78); border: 1px solid rgba(235, 198, 130, 0.35); color: #f7efe6; padding: 9px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; backdrop-filter: blur(8px); }
+    .pill.primary { background: linear-gradient(135deg, #d7a657, #9e6b27); color: #16100a; font-weight: 600; border: none; }
+    .caption-card { pointer-events: auto; max-width: 540px; margin: 0 auto 10px; background: rgba(18, 13, 11, 0.84); border: 1px solid rgba(235, 198, 130, 0.3); border-radius: 16px; padding: 14px 18px; text-align: center; backdrop-filter: blur(10px); }
+    .caption-card small { color: #e2bd78; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; }
+    .caption-card h2 { font-size: 18px; margin: 4px 0; }
+    .caption-card p { font-size: 13px; color: #e5d8c8; line-height: 1.45; }
+    .bottom-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 560px; max-height: 85vh; overflow: auto; background: #191310; border: 1px solid rgba(235, 198, 130, 0.4); border-radius: 18px; padding: 20px; }
+    .modal h3 { margin-bottom: 12px; color: #f2cf8d; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12px; color: #cbbba8; }
+    .field input, .field textarea { background: #261d18; border: 1px solid rgba(255,255,255,0.14); color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div class="hud">
+    <div class="top-bar">
+      <div class="pill" id="mode-badge">Guided Tour · Rohit &amp; Bebu</div>
+      <div style="display:flex;gap:8px;">
+        <button class="pill" id="btn-music">Music: Off</button>
+        <button class="pill" id="btn-mode">Free Walk</button>
+        <button class="pill primary" id="btn-customize">Customize</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="caption-card">
+        <small id="cap-date">Memory 1 of 8 · 2026</small>
+        <h2 id="cap-title">Our First Chapter</h2>
+        <p id="cap-text">Every step in this gallery leads us closer to 2027.</p>
+      </div>
+      <div class="bottom-bar">
+        <button class="pill primary" id="btn-walk">Walk →</button>
+        <button class="pill" id="btn-finale">2027 Finale</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <h3>Customize Gallery &amp; 2027 Letter</h3>
+      <div class="row">
+        <div class="field"><label>Partner 1</label><input id="inp-p1" /></div>
+        <div class="field"><label>Partner 2</label><input id="inp-p2" /></div>
+      </div>
+      <div class="field"><label>2027 Finale Message</label><textarea id="inp-letter" rows="3"></textarea></div>
+      <div id="frames-editor"></div>
+      <div class="modal-actions">
+        <button class="pill" id="btn-reset">Reset</button>
+        <button class="pill" id="btn-close">Cancel</button>
+        <button class="pill primary" id="btn-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.165.0/build/three.module.js';
+
+    const STORAGE_KEY = 'museum_2027_rohit_bebu_v1';
+    const DEFAULTS = {
+      p1: 'Rohit',
+      p2: 'Bebu',
+      letter: 'Happy New Year 2027, Bebu. Thank you for every laugh, every walk, and every memory.',
+      frames: Array.from({ length: 8 }, (_, i) => ({
+        title: `Memory #${i + 1}`,
+        date: `2026 · Stop ${i + 1}`,
+        caption: 'Add your own story in Customize or replace assets/photo-' + (i + 1) + '.jpg in your repo.',
+        customDataUrl: ''
+      }))
+    };
+
+    const loadState = () => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!raw) return structuredClone(DEFAULTS);
+        return { ...structuredClone(DEFAULTS), ...raw, frames: DEFAULTS.frames.map((d, i) => ({ ...d, ...(raw.frames?.[i] || {}) })) };
+      } catch { return structuredClone(DEFAULTS); }
+    };
+    let state = loadState();
+
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene'), antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x120d0b);
+    scene.fog = new THREE.FogExp2(0x120d0b, 0.022);
+
+    const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 140);
+    camera.position.set(0, 3.2, 11);
+
+    scene.add(new THREE.AmbientLight(0xffebd2, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xffe0b2, 1.4);
+    keyLight.position.set(6, 14, 8);
+    scene.add(keyLight);
+
+    // Floor & runner
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 64), new THREE.MeshStandardMaterial({ color: 0x261d19, roughness: 0.35, metalness: 0.15 }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.z = -18;
+    scene.add(floor);
+
+    const runner = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 56), new THREE.MeshStandardMaterial({ color: 0x6d1d29, roughness: 0.85 }));
+    runner.rotation.x = -Math.PI / 2;
+    runner.position.set(0, 0.02, -16);
+    scene.add(runner);
+
+    // Couple avatars (Rohit & Bebu)
+    const couple = new THREE.Group();
+    function makeAvatar(shirtColor) {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.75, 6, 10), new THREE.MeshStandardMaterial({ color: shirtColor }));
+      body.position.y = 1.05;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 14), new THREE.MeshStandardMaterial({ color: 0xf1c7a5 }));
+      head.position.y = 1.78;
+      g.add(body, head);
+      return g;
+    }
+    const av1 = makeAvatar(0x2d4b73); av1.position.x = -0.35;
+    const av2 = makeAvatar(0xb84a62); av2.position.x = 0.35;
+    couple.add(av1, av2);
+    couple.position.set(0, 0, 6);
+    scene.add(couple);
+
+    // 8 framed memories along corridor
+    const frameMeshes = [];
+    const loader = new THREE.TextureLoader();
+
+    function makePlaceholderTexture(idx, title) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 384;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 512, 384);
+      g.addColorStop(0, `hsl(${(idx * 38 + 20) % 360}, 45%, 24%)`);
+      g.addColorStop(1, '#181210');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 384);
+      ctx.strokeStyle = '#e5be75'; ctx.lineWidth = 10; ctx.strokeRect(18, 18, 476, 348);
+      ctx.fillStyle = '#f8efe2'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(title, 256, 185);
+      ctx.font = '20px sans-serif'; ctx.fillStyle = '#e5be75';
+      ctx.fillText(`assets/photo-${idx + 1}.jpg`, 256, 228);
+      return new THREE.CanvasTexture(c);
+    }
+
+    for (let i = 0; i < 8; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const z = 1 - i * 5.2;
+      const group = new THREE.Group();
+      const border = new THREE.Mesh(new THREE.BoxGeometry(3.3, 2.5, 0.16), new THREE.MeshStandardMaterial({ color: 0xc89b4b, metalness: 0.7, roughness: 0.3 }));
+      const artMat = new THREE.MeshBasicMaterial({ map: makePlaceholderTexture(i, state.frames[i].title) });
+      const art = new THREE.Mesh(new THREE.PlaneGeometry(2.95, 2.15), artMat);
+      art.position.z = 0.09;
+      group.add(border, art);
+      group.position.set(side * 4.2, 2.2, z);
+      group.rotation.y = side * -0.35;
+      scene.add(group);
+      frameMeshes.push({ group, artMat, z, side });
+    }
+
+    // Finale wall
+    const finaleCanvas = document.createElement('canvas');
+    finaleCanvas.width = 1024; finaleCanvas.height = 512;
+    const fctx = finaleCanvas.getContext('2d');
+    const finaleTex = new THREE.CanvasTexture(finaleCanvas);
+    const finaleWall = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5), new THREE.MeshBasicMaterial({ map: finaleTex }));
+    finaleWall.position.set(0, 2.8, -43);
+    scene.add(finaleWall);
+
+    function redrawFinale() {
+      fctx.fillStyle = '#18100d'; fctx.fillRect(0, 0, 1024, 512);
+      fctx.strokeStyle = '#e8c076'; fctx.lineWidth = 12; fctx.strokeRect(24, 24, 976, 464);
+      fctx.fillStyle = '#f6d28b'; fctx.font = 'bold 64px Georgia, serif'; fctx.textAlign = 'center';
+      fctx.fillText(`Happy New Year 2027`, 512, 165);
+      fctx.fillStyle = '#fff5e6'; fctx.font = '34px sans-serif';
+      fctx.fillText(`${state.p1} & ${state.p2}`, 512, 230);
+      fctx.font = '26px sans-serif'; fctx.fillStyle = '#e5d4be';
+      const words = state.letter.split(' ');
+      let line = '', y = 305;
+      for (const w of words) {
+        const test = line + w + ' ';
+        if (fctx.measureText(test).width > 860) { fctx.fillText(line, 512, y); line = w + ' '; y += 38; }
+        else line = test;
+      }
+      fctx.fillText(line, 512, y);
+      finaleTex.needsUpdate = true;
+    }
+
+    function applyPhotosAndCaptions() {
+      redrawFinale();
+      frameMeshes.forEach((fm, i) => {
+        const f = state.frames[i];
+        if (f.customDataUrl) {
+          loader.load(f.customDataUrl, tex => { fm.artMat.map = tex; fm.artMat.needsUpdate = true; });
+        } else {
+          const repoPath = `assets/photo-${i + 1}.jpg`;
+          loader.load(
+            repoPath,
+            tex => { fm.artMat.map = tex; fm.artMat.needsUpdate = true; },
+            undefined,
+            () => { fm.artMat.map = makePlaceholderTexture(i, f.title); fm.artMat.needsUpdate = true; }
+          );
+        }
+      });
+      updateCaption();
+    }
+
+    let currentStop = 0;
+    let isFinale = false;
+    let freeWalk = false;
+    let targetZ = couple.position.z;
+    let targetX = 0;
+    const keys = new Set();
+
+    function updateCaption() {
+      if (isFinale) {
+        document.getElementById('cap-date').textContent = 'Finale · 2027';
+        document.getElementById('cap-title').textContent = `${state.p1} & ${state.p2}`;
+        document.getElementById('cap-text').textContent = state.letter;
+        return;
+      }
+      const f = state.frames[currentStop];
+      document.getElementById('cap-date').textContent = `${f.date} · Frame ${currentStop + 1} of 8`;
+      document.getElementById('cap-title').textContent = f.title;
+      document.getElementById('cap-text').textContent = f.caption;
+    }
+
+    document.getElementById('btn-walk').addEventListener('click', () => {
+      freeWalk = false; isFinale = false;
+      currentStop = (currentStop + 1) % 8;
+      targetZ = frameMeshes[currentStop].z + 4.2;
+      targetX = frameMeshes[currentStop].side * -0.5;
+      document.getElementById('mode-badge').textContent = `Guided Tour · ${state.p1} & ${state.p2}`;
+      updateCaption();
+    });
+
+    document.getElementById('btn-finale').addEventListener('click', () => {
+      freeWalk = false; isFinale = true;
+      targetZ = -36; targetX = 0;
+      updateCaption();
+    });
+
+    document.getElementById('btn-mode').addEventListener('click', e => {
+      freeWalk = !freeWalk;
+      e.target.textContent = freeWalk ? 'Guided Tour' : 'Free Walk';
+      document.getElementById('mode-badge').textContent = freeWalk ? 'Free Walk (WASD / Arrows)' : `Guided Tour · ${state.p1} & ${state.p2}`;
+    });
+
+    // Audio: optional assets/song.mp3 + Web Audio chime fallback
+    let audioCtx = null, bgAudio = null, musicOn = false;
+    document.getElementById('btn-music').addEventListener('click', async e => {
+      musicOn = !musicOn;
+      if (musicOn) {
+        if (!bgAudio) {
+          bgAudio = new Audio('assets/song.mp3');
+          bgAudio.loop = true;
+        }
+        try { await bgAudio.play(); }
+        catch {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine'; osc.frequency.value = 261.63;
+            gain.gain.value = 0.03;
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start();
+          }
+          if (audioCtx.state === 'suspended') await audioCtx.resume();
+        }
+        e.target.textContent = 'Music: On';
+      } else {
+        if (bgAudio) bgAudio.pause();
+        if (audioCtx && audioCtx.state === 'running') await audioCtx.suspend();
+        e.target.textContent = 'Music: Off';
+      }
+    });
+
+    // Customize modal
+    const modal = document.getElementById('modal');
+    const editor = document.getElementById('frames-editor');
+    document.getElementById('btn-customize').addEventListener('click', () => {
+      document.getElementById('inp-p1').value = state.p1;
+      document.getElementById('inp-p2').value = state.p2;
+      document.getElementById('inp-letter').value = state.letter;
+      editor.innerHTML = '';
+      state.frames.forEach((f, i) => {
+        const box = document.createElement('div');
+        box.style.cssText = 'border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;margin-top:10px;';
+        box.innerHTML = `
+          <div class="row">
+            <div class="field"><label>Frame ${i + 1} Title</label><input data-k="title" data-i="${i}" value="${f.title}"></div>
+            <div class="field"><label>Date</label><input data-k="date" data-i="${i}" value="${f.date}"></div>
+          </div>
+          <div class="field"><label>Caption</label><input data-k="caption" data-i="${i}" value="${f.caption}"></div>
+          <div class="field"><label>Upload Photo (browser localStorage only)</label><input type="file" accept="image/*" data-file="${i}"></div>
+        `;
+        editor.appendChild(box);
+      });
+      editor.querySelectorAll('input[type="file"]').forEach(inp => {
+        inp.addEventListener('change', ev => {
+          const file = ev.target.files?.[0];
+          const idx = Number(ev.target.dataset.file);
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => { state.frames[idx].customDataUrl = String(reader.result); };
+          reader.readAsDataURL(file);
+        });
+      });
+      modal.classList.add('open');
+    });
+
+    document.getElementById('btn-close').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULTS);
+      applyPhotosAndCaptions();
+      modal.classList.remove('open');
+    });
+    document.getElementById('btn-save').addEventListener('click', () => {
+      state.p1 = document.getElementById('inp-p1').value.trim() || 'Rohit';
+      state.p2 = document.getElementById('inp-p2').value.trim() || 'Bebu';
+      state.letter = document.getElementById('inp-letter').value.trim() || DEFAULTS.letter;
+      editor.querySelectorAll('input[data-k]').forEach(inp => {
+        const i = Number(inp.dataset.i);
+        state.frames[i][inp.dataset.k] = inp.value;
+      });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      applyPhotosAndCaptions();
+      modal.classList.remove('open');
+    });
+
+    addEventListener('keydown', e => keys.add(e.key.toLowerCase()));
+    addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    applyPhotosAndCaptions();
+
+    let t = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      t += 0.04;
+      if (freeWalk) {
+        const speed = 0.14;
+        if (keys.has('w') || keys.has('arrowup')) couple.position.z -= speed;
+        if (keys.has('s') || keys.has('arrowdown')) couple.position.z += speed;
+        if (keys.has('a') || keys.has('arrowleft')) couple.position.x -= speed;
+        if (keys.has('d') || keys.has('arrowright')) couple.position.x += speed;
+        couple.position.x = THREE.MathUtils.clamp(couple.position.x, -4, 4);
+        couple.position.z = THREE.MathUtils.clamp(couple.position.z, -38, 10);
+      } else {
+        couple.position.z = THREE.MathUtils.lerp(couple.position.z, targetZ, 0.04);
+        couple.position.x = THREE.MathUtils.lerp(couple.position.x, targetX, 0.04);
+      }
+      const moving = Math.abs(couple.position.z - targetZ) > 0.08 || freeWalk;
+      couple.position.y = moving ? Math.abs(Math.sin(t * 2.2)) * 0.07 : 0;
+      camera.position.lerp(new THREE.Vector3(couple.position.x * 0.5, 3.1, couple.position.z + 6.5), 0.05);
+      camera.lookAt(couple.position.x * 0.3, 2.0, couple.position.z - 4.5);
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
