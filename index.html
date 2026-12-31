@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Welcome to Our World — UdyanshiRohit Raghav 💖</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
       background: #231319; color: #fff4f6;
@@ -17,76 +17,87 @@
     .hud {
       position: fixed; z-index: 10; pointer-events: none; inset: 0;
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 14px 16px;
+      padding: env(safe-area-inset-top, 12px) 14px env(safe-area-inset-bottom, 14px);
     }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill {
       pointer-events: auto;
-      background: rgba(54, 24, 35, 0.78);
-      border: 1px solid rgba(247, 198, 210, 0.45);
-      color: #fff3f6; padding: 9px 15px; border-radius: 999px;
-      font-size: 13px; cursor: pointer; backdrop-filter: blur(10px);
-      transition: transform 0.15s ease, background 0.15s ease;
+      background: rgba(54, 24, 35, 0.82);
+      border: 1px solid rgba(247, 198, 210, 0.48);
+      color: #fff3f6; padding: 9px 14px; border-radius: 999px;
+      font-size: 12.5px; cursor: pointer; backdrop-filter: blur(10px);
+      transition: transform 0.14s ease;
     }
     .pill:active { transform: scale(0.95); }
     .pill.primary {
       background: linear-gradient(135deg, #f8b4c8, #e682a4);
       color: #2c101b; font-weight: 700; border: none;
-      box-shadow: 0 6px 20px rgba(230, 130, 164, 0.4);
+      box-shadow: 0 6px 20px rgba(230, 130, 164, 0.42);
     }
 
     /* Entrance Overlay */
     .entrance-ui {
       position: fixed; z-index: 20; inset: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-      padding-bottom: 12vh; pointer-events: none;
-      background: linear-gradient(to top, rgba(35,14,22,0.72) 0%, rgba(35,14,22,0.0) 55%);
-      transition: opacity 0.8s ease;
+      padding: 0 16px 11vh; pointer-events: none;
+      background: linear-gradient(to top, rgba(35,14,22,0.78) 0%, rgba(35,14,22,0.0) 58%);
+      transition: opacity 0.7s ease;
     }
     .entrance-ui.hidden { opacity: 0; pointer-events: none; visibility: hidden; }
     .entrance-card {
-      pointer-events: auto; text-align: center;
-      padding: 20px 28px; border-radius: 22px;
-      background: rgba(56, 22, 34, 0.76);
+      pointer-events: auto; text-align: center; width: 100%; max-width: 420px;
+      padding: 20px 22px; border-radius: 22px;
+      background: rgba(56, 22, 34, 0.82);
       border: 1px solid rgba(248, 200, 214, 0.55);
       backdrop-filter: blur(12px);
-      box-shadow: 0 14px 40px rgba(20, 6, 12, 0.48);
+      box-shadow: 0 14px 40px rgba(20, 6, 12, 0.5);
     }
-    .entrance-card h1 { font-size: 26px; letter-spacing: 0.04em; color: #ffe5ec; margin-bottom: 6px; font-family: Georgia, serif; }
-    .entrance-card p { font-size: 13.5px; color: #f6ced9; margin-bottom: 15px; }
+    .entrance-card h1 { font-size: 24px; letter-spacing: 0.04em; color: #ffe5ec; margin-bottom: 6px; font-family: Georgia, serif; }
+    .entrance-card p { font-size: 13px; color: #f6ced9; margin-bottom: 15px; }
 
     /* Bottom Controls & Caption */
     .bottom-wrap { display: flex; flex-direction: column; gap: 10px; align-items: center; }
     .caption-card {
-      pointer-events: auto; width: 100%; max-width: 520px;
-      background: rgba(54, 22, 34, 0.85);
-      border: 1px solid rgba(248, 200, 214, 0.42);
-      border-radius: 18px; padding: 12px 16px; text-align: center;
+      pointer-events: auto; width: 100%; max-width: 540px;
+      background: rgba(54, 22, 34, 0.88);
+      border: 1px solid rgba(248, 200, 214, 0.45);
+      border-radius: 18px; padding: 11px 15px; text-align: center;
       backdrop-filter: blur(10px);
     }
-    .caption-card small { color: #f7c2d2; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; }
-    .caption-card h2 { font-size: 17px; margin: 3px 0; color: #fff5f8; }
-    .caption-card p { font-size: 13px; color: #f5d8e0; line-height: 1.45; }
+    .caption-card small { color: #f7c2d2; letter-spacing: 0.08em; text-transform: uppercase; font-size: 10.5px; }
+    .caption-card h2 { font-size: 16px; margin: 2px 0; color: #fff5f8; }
+    .caption-card p { font-size: 12.5px; color: #f5d8e0; line-height: 1.4; }
 
     .controls-row {
-      width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+      width: 100%; max-width: 680px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
     }
     .dpad {
       pointer-events: auto; display: grid;
-      grid-template-columns: repeat(3, 46px);
-      grid-template-rows: repeat(2, 46px);
+      grid-template-columns: repeat(3, 50px);
+      grid-template-rows: repeat(2, 50px);
       gap: 6px;
     }
     .dpad button {
-      border-radius: 12px; border: 1px solid rgba(248, 200, 214, 0.45);
-      background: rgba(54, 22, 34, 0.78); color: #fff2f6;
+      border-radius: 14px; border: 1px solid rgba(248, 200, 214, 0.48);
+      background: rgba(54, 22, 34, 0.84); color: #fff2f6;
       font-size: 18px; font-weight: 600; cursor: pointer;
       backdrop-filter: blur(8px); user-select: none; -webkit-user-select: none;
+      touch-action: none;
     }
-    .dpad button:active { background: rgba(248, 180, 200, 0.85); color: #2b0f1a; }
+    .dpad button:active { background: rgba(248, 180, 200, 0.9); color: #2b0f1a; }
     .dpad .empty { visibility: hidden; }
     .action-btns { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
     .hidden-hud { opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
+
+    .look-hint {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      z-index: 12; pointer-events: none;
+      background: rgba(35, 14, 22, 0.72); border: 1px solid rgba(248, 200, 214, 0.35);
+      color: #ffe3ec; font-size: 11.5px; padding: 5px 12px; border-radius: 999px;
+      opacity: 0.9; transition: opacity 1s ease;
+    }
+    .look-hint.fade { opacity: 0; }
   </style>
 </head>
 <body>
@@ -107,6 +118,7 @@
       <div class="pill" id="mode-badge">UdyanshiRohit Raghav 💖</div>
       <div style="display:flex;gap:8px;">
         <button class="pill" id="btn-music">Music: Off</button>
+        <button class="pill" id="btn-reset-view">Center View</button>
         <button class="pill" id="btn-outside">Entrance</button>
       </div>
     </div>
@@ -115,11 +127,10 @@
       <div class="caption-card">
         <small id="cap-date">Memory 1 of 4</small>
         <h2 id="cap-title">Our Chapter jo kabhi end nahi hoga</h2>
-        <p id="cap-text">Tujhse naraz hokar bhi main tera hoon</p>
+        <p id="cap-text">Tujhse naraz hokar bhi main tera hoon ❤️</p>
       </div>
 
       <div class="controls-row">
-        <!-- Game-style Movement Pad -->
         <div class="dpad" aria-label="Move controls">
           <button class="empty" tabindex="-1"></button>
           <button id="mv-up" aria-label="Forward">▲</button>
@@ -137,6 +148,8 @@
     </div>
   </div>
 
+  <div class="look-hint fade" id="look-hint">Swipe screen to look around ✨</div>
+
   <script type="module">
     import * as THREE from 'https://unpkg.com/three@0.165.0/build/three.module.js';
 
@@ -148,7 +161,6 @@
       { label: 'Memory 4 of 4', title: 'Our Chapter jo kabhi end nahi hoga', caption: 'Sirf saal badlega, mera tere liye pyaar nahi 💞' }
     ];
 
-    // --- Renderer (High Quality) ---
     const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene'), antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(innerWidth, innerHeight);
@@ -161,10 +173,9 @@
     scene.background = new THREE.Color(0x2a141c);
     scene.fog = new THREE.FogExp2(0x2a141c, 0.014);
 
-    const camera = new THREE.PerspectiveCamera(54, innerWidth / innerHeight, 0.1, 160);
-    camera.position.set(0, 4.2, 27);
+    const camera = new THREE.PerspectiveCamera(56, innerWidth / innerHeight, 0.1, 160);
 
-    // --- Cozy Pink & Warm Gold Lighting ---
+    // Lighting
     scene.add(new THREE.HemisphereLight(0xffe3ec, 0x5c2d3d, 1.3));
     const keyLight = new THREE.DirectionalLight(0xffebe0, 1.25);
     keyLight.position.set(10, 18, 16);
@@ -176,7 +187,7 @@
       scene.add(pl);
     });
 
-    // --- Materials ---
+    // Materials
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xf4cdd8, roughness: 0.72, metalness: 0.04 });
     const trimGoldMat = new THREE.MeshStandardMaterial({ color: 0xe8c27d, roughness: 0.28, metalness: 0.78 });
     const floorMat = new THREE.MeshStandardMaterial({ color: 0x3b1d28, roughness: 0.26, metalness: 0.18 });
@@ -185,7 +196,7 @@
     const leafMat = new THREE.MeshStandardMaterial({ color: 0x2f6b47, roughness: 0.65 });
     const flowerColors = [0xff7aa2, 0xffb3c6, 0xff5c8a, 0xffe5ec, 0xf799b7];
 
-    // --- Floor & Premium Plush Velvet Carpet ---
+    // Floor & Velvet Carpet
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(36, 95), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.position.z = -12;
@@ -219,16 +230,13 @@
     carpet.position.set(0, 0.02, -11);
     scene.add(carpet);
 
-    // --- Helper: Decorative Flower Pot ---
     function createFlowerPot(x, z, scale = 1) {
       const g = new THREE.Group();
       const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.3, 0.75, 14), potMat);
       pot.position.y = 0.375;
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.05, 8, 16), trimGoldMat);
-      rim.rotation.x = Math.PI / 2;
-      rim.position.y = 0.75;
+      rim.rotation.x = Math.PI / 2; rim.position.y = 0.75;
       g.add(pot, rim);
-      // Foliage
       for (let i = 0; i < 6; i++) {
         const ang = (i / 6) * Math.PI * 2;
         const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), leafMat);
@@ -236,12 +244,8 @@
         leaf.position.set(Math.cos(ang) * 0.25, 0.85, Math.sin(ang) * 0.25);
         g.add(leaf);
       }
-      // Blooms
       for (let i = 0; i < 7; i++) {
-        const fMat = new THREE.MeshStandardMaterial({
-          color: flowerColors[i % flowerColors.length],
-          emissive: 0x3b0f1e, emissiveIntensity: 0.22, roughness: 0.45
-        });
+        const fMat = new THREE.MeshStandardMaterial({ color: flowerColors[i % flowerColors.length], emissive: 0x3b0f1e, emissiveIntensity: 0.22, roughness: 0.45 });
         const bloom = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16, 0), fMat);
         const r = i === 0 ? 0 : 0.28;
         const ang = (i / 6) * Math.PI * 2;
@@ -253,26 +257,17 @@
       return g;
     }
 
-    // --- Villa / Museum Entrance Façade (at z = 12) ---
+    // Villa Façade (ONLY "WELCOME TO OUR WORLD")
     const villa = new THREE.Group();
-    const leftWing = new THREE.Mesh(new THREE.BoxGeometry(6.8, 8.2, 1.4), wallMat);
-    leftWing.position.set(-6.4, 4.1, 0);
-    const rightWing = leftWing.clone();
-    rightWing.position.x = 6.4;
-    const topArch = new THREE.Mesh(new THREE.BoxGeometry(6.4, 2.8, 1.4), wallMat);
-    topArch.position.set(0, 6.8, 0);
-    const cornice = new THREE.Mesh(new THREE.BoxGeometry(20.6, 0.65, 1.9), trimGoldMat);
-    cornice.position.set(0, 8.45, 0);
-
+    const leftWing = new THREE.Mesh(new THREE.BoxGeometry(6.8, 8.2, 1.4), wallMat); leftWing.position.set(-6.4, 4.1, 0);
+    const rightWing = leftWing.clone(); rightWing.position.x = 6.4;
+    const topArch = new THREE.Mesh(new THREE.BoxGeometry(6.4, 2.8, 1.4), wallMat); topArch.position.set(0, 6.8, 0);
+    const cornice = new THREE.Mesh(new THREE.BoxGeometry(20.6, 0.65, 1.9), trimGoldMat); cornice.position.set(0, 8.45, 0);
     [-3.1, 3.1, -6.2, 6.2].forEach(x => {
-      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 7.8, 18), pillarMat);
-      col.position.set(x, 3.9, 0.9);
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.35, 0.95), trimGoldMat);
-      cap.position.set(x, 7.9, 0.9);
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 7.8, 18), pillarMat); col.position.set(x, 3.9, 0.9);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.35, 0.95), trimGoldMat); cap.position.set(x, 7.9, 0.9);
       villa.add(col, cap);
     });
-
-    // Signboard: ONLY "WELCOME TO OUR WORLD"
     const signCanvas = document.createElement('canvas');
     signCanvas.width = 1024; signCanvas.height = 220;
     const sctx = signCanvas.getContext('2d');
@@ -281,64 +276,45 @@
     sctx.fillStyle = '#ffe6ee'; sctx.font = 'bold 62px Georgia, serif'; sctx.textAlign = 'center';
     sctx.fillText('WELCOME TO OUR WORLD', 512, 130);
     const signTex = new THREE.CanvasTexture(signCanvas);
-    signTex.colorSpace = THREE.SRGBColorSpace;
-    signTex.anisotropy = maxAniso;
+    signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = maxAniso;
     const signBoard = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 1.9), new THREE.MeshBasicMaterial({ map: signTex }));
     signBoard.position.set(0, 9.7, 0.95);
-
     villa.add(leftWing, rightWing, topArch, cornice, signBoard);
     villa.position.set(0, 0, 12);
     scene.add(villa);
 
-    // Entrance Flowers
-    scene.add(createFlowerPot(-3.2, 13.8, 1.25));
-    scene.add(createFlowerPot(3.2, 13.8, 1.25));
+    scene.add(createFlowerPot(-3.2, 13.8, 1.25), createFlowerPot(3.2, 13.8, 1.25));
 
-    // Side walls inside museum corridor
     const sideWallGeo = new THREE.BoxGeometry(0.5, 8.2, 58);
     const lWall = new THREE.Mesh(sideWallGeo, wallMat); lWall.position.set(-7.2, 4.1, -17);
     const rWall = new THREE.Mesh(sideWallGeo, wallMat); rWall.position.set(7.2, 4.1, -17);
     scene.add(lWall, rWall);
 
-    // Decorative Flowers lining both sides inside the museum
     for (let z = 7; z >= -39; z -= 5.2) {
-      scene.add(createFlowerPot(-2.85, z, 0.95));
-      scene.add(createFlowerPot(2.85, z, 0.95));
+      scene.add(createFlowerPot(-2.85, z, 0.95), createFlowerPot(2.85, z, 0.95));
     }
 
-    // Fairy String Lights & Warm Glowing Orbs
     const bulbGeo = new THREE.SphereGeometry(0.085, 8, 8);
     const bulbMatWarm = new THREE.MeshBasicMaterial({ color: 0xffe4b5 });
     const bulbMatPink = new THREE.MeshBasicMaterial({ color: 0xffc2d4 });
-
     for (let z = 8; z >= -40; z -= 6.5) {
-      // Center chandelier orb
       const orb = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffe6ef }));
-      orb.position.set(0, 7.1, z);
-      scene.add(orb);
-
-      // Hanging fairy-light arches across ceiling
+      orb.position.set(0, 7.1, z); scene.add(orb);
       for (let i = -8; i <= 8; i++) {
-        const x = i * 0.85;
         const sag = 6.9 - Math.cos((i / 8) * Math.PI * 0.5) * 0.9;
         const b = new THREE.Mesh(bulbGeo, i % 2 === 0 ? bulbMatWarm : bulbMatPink);
-        b.position.set(x, sag, z);
-        scene.add(b);
+        b.position.set(i * 0.85, sag, z); scene.add(b);
       }
     }
-
-    // Side wall vertical flower garlands & lights
     for (let z = 6; z >= -40; z -= 7) {
       [-6.85, 6.85].forEach(x => {
         for (let y = 1.5; y <= 6.2; y += 0.95) {
           const glow = new THREE.Mesh(bulbGeo, bulbMatWarm);
-          glow.position.set(x, y, z);
-          scene.add(glow);
+          glow.position.set(x, y, z); scene.add(glow);
         }
       });
     }
 
-    // Floating Rose Sparkles & Petals
     const pCount = 460;
     const pPos = new Float32Array(pCount * 3);
     for (let i = 0; i < pCount; i++) {
@@ -351,7 +327,7 @@
     const sparkles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xffc6d9, size: 0.11, transparent: true, opacity: 0.85 }));
     scene.add(sparkles);
 
-    // --- Couple Avatars ---
+    // Couple Avatars
     const couple = new THREE.Group();
     function makeAvatar(outfitColor, hairColor) {
       const g = new THREE.Group();
@@ -370,14 +346,13 @@
     couple.position.set(0, 0, 17);
     scene.add(couple);
 
-    // --- 8 High-Quality Framed Photos (assets/photo-1.jpg ... photo-8.jpg) ---
+    // 8 Framed Photos
     const frameMeshes = [];
     const loader = new THREE.TextureLoader();
 
     function makePlaceholder(idx) {
       const mem = MEMORIES[Math.floor(idx / 2)];
-      const c = document.createElement('canvas');
-      c.width = 1024; c.height = 768;
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 768;
       const ctx = c.getContext('2d');
       const g = ctx.createLinearGradient(0, 0, 1024, 768);
       g.addColorStop(0, '#5e2338'); g.addColorStop(1, '#261018');
@@ -387,8 +362,7 @@
       ctx.fillText(mem.label, 512, 360);
       ctx.fillStyle = '#f2ce8d'; ctx.font = '28px sans-serif';
       ctx.fillText(`assets/photo-${idx + 1}.jpg`, 512, 420);
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
 
@@ -406,109 +380,90 @@
       scene.add(group);
       frameMeshes.push({ group, artMat, z, side });
 
-      loader.load(
-        `assets/photo-${i + 1}.jpg`,
-        tex => {
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = maxAniso;
-          tex.minFilter = THREE.LinearMipmapLinearFilter;
-          tex.magFilter = THREE.LinearFilter;
-          artMat.map = tex;
-          artMat.needsUpdate = true;
-        }
-      );
+      loader.load(`assets/photo-${i + 1}.jpg`, tex => {
+        tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
+        tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter;
+        artMat.map = tex; artMat.needsUpdate = true;
+      });
     }
 
-    // --- Decorated New Year Finale Wall (Flowers + Lights + Exact Message) ---
-    const fc = document.createElement('canvas');
-    fc.width = 1600; fc.height = 980;
+    // Decorated Finale Wall
+    const fc = document.createElement('canvas'); fc.width = 1600; fc.height = 980;
     const fctx = fc.getContext('2d');
     const fg = fctx.createLinearGradient(0, 0, 1600, 980);
     fg.addColorStop(0, '#4f192d'); fg.addColorStop(0.5, '#33101e'); fg.addColorStop(1, '#260a15');
     fctx.fillStyle = fg; fctx.fillRect(0, 0, 1600, 980);
-
-    // Glowing double border
     fctx.strokeStyle = '#f2ce8d'; fctx.lineWidth = 14; fctx.strokeRect(28, 28, 1544, 924);
     fctx.strokeStyle = 'rgba(255, 196, 214, 0.7)'; fctx.lineWidth = 4; fctx.strokeRect(52, 52, 1496, 876);
-
-    // Flower & light border emojis
     fctx.font = '40px sans-serif'; fctx.textAlign = 'center';
     fctx.fillText('🌸 ✨ 🌹 💖 ✨ 🌸 🌹 💖 ✨ 🌸 🌹 💖 ✨ 🌸', 800, 108);
     fctx.fillText('🌸 ✨ 🌹 💖 ✨ 🌸 🌹 💖 ✨ 🌸 🌹 💖 ✨ 🌸', 800, 902);
-
-    // Main Heading
     fctx.fillStyle = '#ffe5ed'; fctx.font = 'bold 62px Georgia, serif';
     fctx.fillText('Happy New Year My Sweetheart', 800, 198);
     fctx.fillStyle = '#f7c2d2'; fctx.font = 'bold 46px Georgia, serif';
     fctx.fillText('My Bebu, Meri Sabkuch 💖✨', 800, 260);
-
-    // Word-wrap helper
     function drawWrapped(text, yStart, maxWidth, lineHeight, font, color) {
       fctx.font = font; fctx.fillStyle = color;
       const words = text.split(' ');
       let line = '', y = yStart;
       for (const w of words) {
-        if (fctx.measureText(line + w + ' ').width > maxWidth) {
-          fctx.fillText(line.trim(), 800, y); line = w + ' '; y += lineHeight;
-        } else { line += w + ' '; }
+        if (fctx.measureText(line + w + ' ').width > maxWidth) { fctx.fillText(line.trim(), 800, y); line = w + ' '; y += lineHeight; }
+        else line += w + ' ';
       }
       if (line.trim()) fctx.fillText(line.trim(), 800, y);
       return y + lineHeight;
     }
-
     let nextY = 345;
-    nextY = drawWrapped(
-      'Yeh sirf saal badal raha hai, mera tere liye pyaar kabhi nahi badlega samjhi bebu, aur tu haste aur muskurate hue pyaari lagti hai.',
-      nextY, 1340, 52, '34px sans-serif', '#fff2f6'
-    );
+    nextY = drawWrapped('Yeh sirf saal badal raha hai, mera tere liye pyaar kabhi nahi badlega samjhi bebu, aur tu haste aur muskurate hue pyaari lagti hai.', nextY, 1340, 52, '34px sans-serif', '#fff2f6');
     nextY += 20;
-    nextY = drawWrapped(
-      'And bebu ko bahut saari puchhi aur pyaar... I love you so muchhhhhh my love! ❤️😘💋💖',
-      nextY, 1340, 54, 'bold 36px sans-serif', '#ffd1e1'
-    );
+    nextY = drawWrapped('And bebu ko bahut saari puchhi aur pyaar... I love you so muchhhhhh my love! ❤️😘💋💖', nextY, 1340, 54, 'bold 36px sans-serif', '#ffd1e1');
     nextY += 20;
-    nextY = drawWrapped(
-      'And you know baby, tujhe dekhne se mera poora din ban jaata hai.',
-      nextY, 1340, 52, '34px sans-serif', '#fff2f6'
-    );
+    nextY = drawWrapped('And you know baby, tujhe dekhne se mera poora din ban jaata hai.', nextY, 1340, 52, '34px sans-serif', '#fff2f6');
     nextY += 26;
-    drawWrapped(
-      'Aur phir se ek baar meri baby ko naye saal ki bahut bahut hardik shubhkamnayein! 🎉🥳💖🌹✨',
-      nextY, 1340, 54, 'bold 36px sans-serif', '#f2ce8d'
-    );
-
-    const fTex = new THREE.CanvasTexture(fc);
-    fTex.colorSpace = THREE.SRGBColorSpace;
-    fTex.anisotropy = maxAniso;
+    drawWrapped('Aur phir se ek baar meri baby ko naye saal ki bahut bahut hardik shubhkamnayein! 🎉🥳💖🌹✨', nextY, 1340, 54, 'bold 36px sans-serif', '#f2ce8d');
+    const fTex = new THREE.CanvasTexture(fc); fTex.colorSpace = THREE.SRGBColorSpace; fTex.anisotropy = maxAniso;
     const finaleWall = new THREE.Mesh(new THREE.PlaneGeometry(11.6, 7.1), new THREE.MeshBasicMaterial({ map: fTex }));
-    finaleWall.position.set(0, 3.85, -43.5);
-    scene.add(finaleWall);
+    finaleWall.position.set(0, 3.85, -43.5); scene.add(finaleWall);
+    scene.add(createFlowerPot(-5.4, -42.2, 1.35), createFlowerPot(5.4, -42.2, 1.35));
 
-    // Extra flowers flanking the Finale wall
-    scene.add(createFlowerPot(-5.4, -42.2, 1.35));
-    scene.add(createFlowerPot(5.4, -42.2, 1.35));
-
-    // --- State & Controls ---
+    // --- State, Auto-Memory Sync & Touch Look-Around ---
     let inside = false;
     let currentFrame = 0;
+    let lastMemIdx = -1;
     let isFinale = false;
     let targetX = 0, targetZ = 17;
+    let lookYaw = 0, lookPitch = 0.06; // Touch swipe angles
     const activeKeys = new Set();
 
-    function updateCaption() {
-      if (isFinale) {
-        document.getElementById('cap-date').textContent = 'Happy New Year · For My Bebu 💖';
-        document.getElementById('cap-title').textContent = 'UdyanshiRohit Raghav 💖';
-        document.getElementById('cap-text').textContent = 'I love you so muchhhhhh my love! ❤️😘💋';
-        return;
-      }
-      const mem = MEMORIES[Math.floor(currentFrame / 2)];
+    function applyCaptionForMemory(memIdx) {
+      const mem = MEMORIES[memIdx];
       document.getElementById('cap-date').textContent = mem.label;
       document.getElementById('cap-title').textContent = mem.title;
       document.getElementById('cap-text').textContent = mem.caption;
+      lastMemIdx = memIdx;
     }
 
-    // Audio (assets/song.mp3)
+    function syncMemoryByPosition() {
+      if (!inside) return;
+      if (isFinale || couple.position.z <= -30.5) {
+        document.getElementById('cap-date').textContent = 'Happy New Year · For My Bebu 💖';
+        document.getElementById('cap-title').textContent = 'UdyanshiRohit Raghav 💖';
+        document.getElementById('cap-text').textContent = 'I love you so muchhhhhh my love! ❤️😘💋';
+        lastMemIdx = 99;
+        return;
+      }
+      // Find nearest frame and map 8 frames -> 4 memories (2 photos per memory)
+      let nearest = 0, bestDist = Infinity;
+      for (let i = 0; i < frameMeshes.length; i++) {
+        const d = Math.abs(couple.position.z - (frameMeshes[i].z + 4.3));
+        if (d < bestDist) { bestDist = d; nearest = i; }
+      }
+      currentFrame = nearest;
+      const memIdx = Math.min(3, Math.floor(nearest / 2));
+      if (memIdx !== lastMemIdx) applyCaptionForMemory(memIdx);
+    }
+
+    // Audio
     const bgAudio = new Audio('assets/song.mp3');
     bgAudio.loop = true;
     let musicOn = false;
@@ -519,64 +474,86 @@
       if (musicOn) {
         try { await bgAudio.play(); btnMusic.textContent = 'Music: On'; }
         catch { musicOn = false; btnMusic.textContent = 'Music: Off'; }
-      } else {
-        bgAudio.pause(); btnMusic.textContent = 'Music: Off';
-      }
+      } else { bgAudio.pause(); btnMusic.textContent = 'Music: Off'; }
     }
     btnMusic.addEventListener('click', () => toggleMusic(false));
 
-    // Enter / Outside
+    // Enter / Outside / Center View
     const entranceUI = document.getElementById('entrance-ui');
     const hud = document.getElementById('hud');
+    const lookHint = document.getElementById('look-hint');
     document.getElementById('btn-enter').addEventListener('click', () => {
-      inside = true;
+      inside = true; isFinale = false; currentFrame = 0; lastMemIdx = -1;
       entranceUI.classList.add('hidden');
       hud.classList.remove('hidden-hud');
-      currentFrame = 0; isFinale = false;
+      lookHint.classList.remove('fade');
+      setTimeout(() => lookHint.classList.add('fade'), 3800);
       targetX = frameMeshes[0].side * -0.5;
       targetZ = frameMeshes[0].z + 4.3;
-      updateCaption();
+      lookYaw = 0; lookPitch = 0.06;
+      applyCaptionForMemory(0);
       toggleMusic(true);
     });
+    document.getElementById('btn-reset-view').addEventListener('click', () => {
+      lookYaw = 0; lookPitch = 0.06;
+    });
     document.getElementById('btn-outside').addEventListener('click', () => {
-      inside = false;
+      inside = false; isFinale = false;
       entranceUI.classList.remove('hidden');
       hud.classList.add('hidden-hud');
-      targetX = 0; targetZ = 17;
+      targetX = 0; targetZ = 17; lookYaw = 0; lookPitch = 0.06;
     });
 
-    // Walk → next frame (memory changes every 2 photos)
+    // Walk → next frame
     document.getElementById('btn-walk').addEventListener('click', () => {
       isFinale = false;
       currentFrame = (currentFrame + 1) % 8;
       targetX = frameMeshes[currentFrame].side * -0.5;
       targetZ = frameMeshes[currentFrame].z + 4.3;
-      updateCaption();
+      lookYaw = frameMeshes[currentFrame].side * 0.25;
+      applyCaptionForMemory(Math.floor(currentFrame / 2));
     });
 
     document.getElementById('btn-finale').addEventListener('click', () => {
       isFinale = true;
       targetX = 0; targetZ = -34.2;
-      updateCaption();
+      lookYaw = 0; lookPitch = 0.08;
+      syncMemoryByPosition();
     });
 
-    // Game-style D-pad & Keyboard
+    // Touch / Mouse Drag to Look Around on Canvas
+    const canvas = document.getElementById('scene');
+    let dragging = false, lastX = 0, lastY = 0;
+    canvas.addEventListener('pointerdown', e => {
+      if (!inside) return;
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+    });
+    addEventListener('pointermove', e => {
+      if (!dragging || !inside) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      lookYaw = THREE.MathUtils.clamp(lookYaw - dx * 0.0065, -1.15, 1.15);
+      lookPitch = THREE.MathUtils.clamp(lookPitch - dy * 0.0045, -0.22, 0.45);
+    });
+    addEventListener('pointerup', () => { dragging = false; });
+    addEventListener('pointercancel', () => { dragging = false; });
+
+    // D-pad & Keyboard
     function bindHold(id, code) {
       const el = document.getElementById(id);
-      const start = e => { e.preventDefault(); activeKeys.add(code); };
+      const start = e => { e.preventDefault(); isFinale = false; activeKeys.add(code); };
       const stop = () => activeKeys.delete(code);
       el.addEventListener('pointerdown', start);
       el.addEventListener('pointerup', stop);
       el.addEventListener('pointerleave', stop);
       el.addEventListener('pointercancel', stop);
     }
-    bindHold('mv-up', 'up');
-    bindHold('mv-down', 'down');
-    bindHold('mv-left', 'left');
-    bindHold('mv-right', 'right');
+    bindHold('mv-up', 'up'); bindHold('mv-down', 'down'); bindHold('mv-left', 'left'); bindHold('mv-right', 'right');
 
     addEventListener('keydown', e => {
       const k = e.key.toLowerCase();
+      if (['w', 'arrowup', 's', 'arrowdown', 'a', 'arrowleft', 'd', 'arrowright'].includes(k)) isFinale = false;
       if (k === 'w' || k === 'arrowup') activeKeys.add('up');
       if (k === 's' || k === 'arrowdown') activeKeys.add('down');
       if (k === 'a' || k === 'arrowleft') activeKeys.add('left');
@@ -604,7 +581,7 @@
 
       const manual = inside && activeKeys.size > 0;
       if (manual) {
-        const speed = 0.14;
+        const speed = 0.16;
         if (activeKeys.has('up')) couple.position.z -= speed;
         if (activeKeys.has('down')) couple.position.z += speed;
         if (activeKeys.has('left')) couple.position.x -= speed;
@@ -613,6 +590,7 @@
         couple.position.z = THREE.MathUtils.clamp(couple.position.z, -36, 10);
         targetX = couple.position.x;
         targetZ = couple.position.z;
+        syncMemoryByPosition();
       } else {
         couple.position.x = THREE.MathUtils.lerp(couple.position.x, targetX, 0.045);
         couple.position.z = THREE.MathUtils.lerp(couple.position.z, targetZ, 0.045);
@@ -625,8 +603,15 @@
         camera.position.lerp(new THREE.Vector3(0, 4.4, 27.5), 0.04);
         camera.lookAt(0, 4.8, 12);
       } else {
-        camera.position.lerp(new THREE.Vector3(couple.position.x * 0.55, 3.1, couple.position.z + 6.4), 0.055);
-        camera.lookAt(couple.position.x * 0.3, 2.2, couple.position.z - 5.0);
+        const desiredCam = new THREE.Vector3(couple.position.x * 0.55, 3.1, couple.position.z + 6.4);
+        camera.position.lerp(desiredCam, 0.06);
+        const lookDist = 8.5;
+        const lookTarget = new THREE.Vector3(
+          couple.position.x + Math.sin(lookYaw) * lookDist,
+          2.1 + lookPitch * lookDist,
+          couple.position.z - Math.cos(lookYaw) * lookDist
+        );
+        camera.lookAt(lookTarget);
       }
       renderer.render(scene, camera);
     }
