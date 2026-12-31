@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Welcome to Our World — Rohit & Bebu (2027)</title>
+  <title>Welcome to Our World — UdyanshiRohit Raghav 💖</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -46,27 +46,27 @@
     .entrance-ui.hidden { opacity: 0; pointer-events: none; visibility: hidden; }
     .entrance-card {
       pointer-events: auto; text-align: center;
-      padding: 18px 26px; border-radius: 22px;
-      background: rgba(56, 22, 34, 0.72);
-      border: 1px solid rgba(248, 200, 214, 0.5);
+      padding: 20px 28px; border-radius: 22px;
+      background: rgba(56, 22, 34, 0.76);
+      border: 1px solid rgba(248, 200, 214, 0.55);
       backdrop-filter: blur(12px);
-      box-shadow: 0 14px 40px rgba(20, 6, 12, 0.45);
+      box-shadow: 0 14px 40px rgba(20, 6, 12, 0.48);
     }
     .entrance-card h1 { font-size: 26px; letter-spacing: 0.04em; color: #ffe5ec; margin-bottom: 6px; font-family: Georgia, serif; }
-    .entrance-card p { font-size: 13px; color: #f6ced9; margin-bottom: 14px; }
+    .entrance-card p { font-size: 13.5px; color: #f6ced9; margin-bottom: 15px; }
 
     /* Bottom Controls & Caption */
     .bottom-wrap { display: flex; flex-direction: column; gap: 10px; align-items: center; }
     .caption-card {
-      pointer-events: auto; width: 100%; max-width: 500px;
-      background: rgba(54, 22, 34, 0.82);
-      border: 1px solid rgba(248, 200, 214, 0.38);
+      pointer-events: auto; width: 100%; max-width: 520px;
+      background: rgba(54, 22, 34, 0.85);
+      border: 1px solid rgba(248, 200, 214, 0.42);
       border-radius: 18px; padding: 12px 16px; text-align: center;
       backdrop-filter: blur(10px);
     }
     .caption-card small { color: #f7c2d2; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; }
     .caption-card h2 { font-size: 17px; margin: 3px 0; color: #fff5f8; }
-    .caption-card p { font-size: 13px; color: #f5d8e0; line-height: 1.4; }
+    .caption-card p { font-size: 13px; color: #f5d8e0; line-height: 1.45; }
 
     .controls-row {
       width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
@@ -96,7 +96,7 @@
   <div class="entrance-ui" id="entrance-ui">
     <div class="entrance-card">
       <h1>Welcome to Our World</h1>
-      <p>Rohit &amp; Bebu · A Cozy 2027 Memory Museum</p>
+      <p>UdyanshiRohit Raghav 💖 · A Cozy 2026 Memory Museum</p>
       <button class="pill primary" id="btn-enter">Enter Museum →</button>
     </div>
   </div>
@@ -104,7 +104,7 @@
   <!-- Inside Museum HUD -->
   <div class="hud hidden-hud" id="hud">
     <div class="top-bar">
-      <div class="pill" id="mode-badge">Rohit &amp; Bebu · 2027</div>
+      <div class="pill" id="mode-badge">UdyanshiRohit Raghav 💖</div>
       <div style="display:flex;gap:8px;">
         <button class="pill" id="btn-music">Music: Off</button>
         <button class="pill" id="btn-outside">Entrance</button>
@@ -113,9 +113,9 @@
 
     <div class="bottom-wrap">
       <div class="caption-card">
-        <small id="cap-date">Memory 1 of 8</small>
-        <h2 id="cap-title">Our First Chapter</h2>
-        <p id="cap-text">Every step with you feels like home.</p>
+        <small id="cap-date">Memory 1 of 4</small>
+        <h2 id="cap-title">Our Chapter jo kabhi end nahi hoga</h2>
+        <p id="cap-text">Tujhse naraz hokar bhi main tera hoon</p>
       </div>
 
       <div class="controls-row">
@@ -131,7 +131,7 @@
 
         <div class="action-btns">
           <button class="pill primary" id="btn-walk">Walk →</button>
-          <button class="pill" id="btn-finale">2027 Finale</button>
+          <button class="pill" id="btn-finale">New Year Note 💖</button>
         </div>
       </div>
     </div>
@@ -140,20 +140,12 @@
   <script type="module">
     import * as THREE from 'https://unpkg.com/three@0.165.0/build/three.module.js';
 
-    // --- Locked Memories (Edit directly here once if you want custom captions) ---
-    const PARTNER_1 = 'Rohit';
-    const PARTNER_2 = 'Bebu';
-    const FINALE_MESSAGE = 'Happy New Year 2027, Bebu. Thank you for every smile, every walk, and every memory we built together.';
-
+    // --- 4 Locked Memories (2 photos per memory) ---
     const MEMORIES = [
-      { title: 'Our First Chapter', date: 'Memory 1 · 2026', caption: 'Where our story started feeling special.' },
-      { title: 'Golden Moments', date: 'Memory 2 · 2026', caption: 'Little laughs that stayed with me all year.' },
-      { title: 'Favourite Smile', date: 'Memory 3 · 2026', caption: 'The one sight that fixes any bad day.' },
-      { title: 'Walks Together', date: 'Memory 4 · 2026', caption: 'No destination needed when you are beside me.' },
-      { title: 'Pure Happiness', date: 'Memory 5 · 2026', caption: 'Every frame with you is my favourite view.' },
-      { title: 'Sweetest Chaos', date: 'Memory 6 · 2026', caption: 'Making ordinary days feel like a celebration.' },
-      { title: 'Closer Every Day', date: 'Memory 7 · 2026', caption: 'Thank you for always being my safe place.' },
-      { title: 'Ready for 2027', date: 'Memory 8 · 2026', caption: 'Here is to many more chapters together.' }
+      { label: 'Memory 1 of 4', title: 'Our Chapter jo kabhi end nahi hoga', caption: 'Tujhse naraz hokar bhi main tera hoon ❤️' },
+      { label: 'Memory 2 of 4', title: 'Our Chapter jo kabhi end nahi hoga', caption: 'Main hamesha tera, till my last breath 💖' },
+      { label: 'Memory 3 of 4', title: 'Our Chapter jo kabhi end nahi hoga', caption: 'Tu hamesha muskurate hue pyaari lagti hai 🥰' },
+      { label: 'Memory 4 of 4', title: 'Our Chapter jo kabhi end nahi hoga', caption: 'Sirf saal badlega, mera tere liye pyaar nahi 💞' }
     ];
 
     // --- Renderer (High Quality) ---
@@ -162,35 +154,36 @@
     renderer.setSize(innerWidth, innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.16;
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x2a141c);
-    scene.fog = new THREE.FogExp2(0x2a141c, 0.017);
+    scene.fog = new THREE.FogExp2(0x2a141c, 0.014);
 
     const camera = new THREE.PerspectiveCamera(54, innerWidth / innerHeight, 0.1, 160);
     camera.position.set(0, 4.2, 27);
 
     // --- Cozy Pink & Warm Gold Lighting ---
-    scene.add(new THREE.HemisphereLight(0xffdde6, 0x5c2d3d, 1.15));
-    const keyLight = new THREE.DirectionalLight(0xffe8dc, 1.25);
+    scene.add(new THREE.HemisphereLight(0xffe3ec, 0x5c2d3d, 1.3));
+    const keyLight = new THREE.DirectionalLight(0xffebe0, 1.25);
     keyLight.position.set(10, 18, 16);
     scene.add(keyLight);
 
-    const pinkFill = new THREE.PointLight(0xffa6c1, 1.6, 48);
-    pinkFill.position.set(0, 6.5, -10);
-    scene.add(pinkFill);
-
-    const pinkFill2 = new THREE.PointLight(0xffc2d4, 1.4, 48);
-    pinkFill2.position.set(0, 6.5, -30);
-    scene.add(pinkFill2);
+    [-6, -20, -34].forEach(z => {
+      const pl = new THREE.PointLight(0xffb3cb, 1.5, 42);
+      pl.position.set(0, 6.4, z);
+      scene.add(pl);
+    });
 
     // --- Materials ---
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xf4cdd8, roughness: 0.72, metalness: 0.04 });
-    const trimGoldMat = new THREE.MeshStandardMaterial({ color: 0xe6be7a, roughness: 0.28, metalness: 0.78 });
+    const trimGoldMat = new THREE.MeshStandardMaterial({ color: 0xe8c27d, roughness: 0.28, metalness: 0.78 });
     const floorMat = new THREE.MeshStandardMaterial({ color: 0x3b1d28, roughness: 0.26, metalness: 0.18 });
     const pillarMat = new THREE.MeshStandardMaterial({ color: 0xfce7ed, roughness: 0.55 });
+    const potMat = new THREE.MeshStandardMaterial({ color: 0xf2d9c9, roughness: 0.45, metalness: 0.12 });
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x2f6b47, roughness: 0.65 });
+    const flowerColors = [0xff7aa2, 0xffb3c6, 0xff5c8a, 0xffe5ec, 0xf799b7];
 
     // --- Floor & Premium Plush Velvet Carpet ---
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(36, 95), floorMat);
@@ -198,7 +191,6 @@
     floor.position.z = -12;
     scene.add(floor);
 
-    // Carpet procedural velvet texture
     const cCanvas = document.createElement('canvas');
     cCanvas.width = 512; cCanvas.height = 512;
     const cctx = cCanvas.getContext('2d');
@@ -207,8 +199,7 @@
     cGrad.addColorStop(0.5, '#a82c56');
     cGrad.addColorStop(0.92, '#7c1f3d'); cGrad.addColorStop(0.95, '#f2d08e'); cGrad.addColorStop(1, '#c89246');
     cctx.fillStyle = cGrad; cctx.fillRect(0, 0, 512, 512);
-    // Subtle diamond weave
-    cctx.strokeStyle = 'rgba(255, 224, 232, 0.12)';
+    cctx.strokeStyle = 'rgba(255, 224, 232, 0.14)';
     cctx.lineWidth = 2;
     for (let y = -512; y < 1024; y += 44) {
       cctx.beginPath(); cctx.moveTo(42, y); cctx.lineTo(470, y + 428); cctx.stroke();
@@ -228,6 +219,40 @@
     carpet.position.set(0, 0.02, -11);
     scene.add(carpet);
 
+    // --- Helper: Decorative Flower Pot ---
+    function createFlowerPot(x, z, scale = 1) {
+      const g = new THREE.Group();
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.3, 0.75, 14), potMat);
+      pot.position.y = 0.375;
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.05, 8, 16), trimGoldMat);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = 0.75;
+      g.add(pot, rim);
+      // Foliage
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2;
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), leafMat);
+        leaf.scale.set(1.2, 0.55, 0.9);
+        leaf.position.set(Math.cos(ang) * 0.25, 0.85, Math.sin(ang) * 0.25);
+        g.add(leaf);
+      }
+      // Blooms
+      for (let i = 0; i < 7; i++) {
+        const fMat = new THREE.MeshStandardMaterial({
+          color: flowerColors[i % flowerColors.length],
+          emissive: 0x3b0f1e, emissiveIntensity: 0.22, roughness: 0.45
+        });
+        const bloom = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16, 0), fMat);
+        const r = i === 0 ? 0 : 0.28;
+        const ang = (i / 6) * Math.PI * 2;
+        bloom.position.set(Math.cos(ang) * r, i === 0 ? 1.18 : 1.02 + Math.random() * 0.14, Math.sin(ang) * r);
+        g.add(bloom);
+      }
+      g.position.set(x, 0, z);
+      g.scale.setScalar(scale);
+      return g;
+    }
+
     // --- Villa / Museum Entrance Façade (at z = 12) ---
     const villa = new THREE.Group();
     const leftWing = new THREE.Mesh(new THREE.BoxGeometry(6.8, 8.2, 1.4), wallMat);
@@ -239,7 +264,6 @@
     const cornice = new THREE.Mesh(new THREE.BoxGeometry(20.6, 0.65, 1.9), trimGoldMat);
     cornice.position.set(0, 8.45, 0);
 
-    // Entrance Columns
     [-3.1, 3.1, -6.2, 6.2].forEach(x => {
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 7.8, 18), pillarMat);
       col.position.set(x, 3.9, 0.9);
@@ -248,25 +272,27 @@
       villa.add(col, cap);
     });
 
-    // Signboard: "WELCOME TO OUR WORLD"
+    // Signboard: ONLY "WELCOME TO OUR WORLD"
     const signCanvas = document.createElement('canvas');
-    signCanvas.width = 1024; signCanvas.height = 256;
+    signCanvas.width = 1024; signCanvas.height = 220;
     const sctx = signCanvas.getContext('2d');
-    sctx.fillStyle = '#3b1524'; sctx.fillRect(0, 0, 1024, 256);
-    sctx.strokeStyle = '#f2ce8d'; sctx.lineWidth = 10; sctx.strokeRect(14, 14, 996, 228);
-    sctx.fillStyle = '#ffe6ee'; sctx.font = 'bold 58px Georgia, serif'; sctx.textAlign = 'center';
-    sctx.fillText('WELCOME TO OUR WORLD', 512, 125);
-    sctx.fillStyle = '#f2ce8d'; sctx.font = '30px sans-serif';
-    sctx.fillText(`${PARTNER_1} & ${PARTNER_2} · 2027`, 512, 185);
+    sctx.fillStyle = '#3b1524'; sctx.fillRect(0, 0, 1024, 220);
+    sctx.strokeStyle = '#f2ce8d'; sctx.lineWidth = 10; sctx.strokeRect(14, 14, 996, 192);
+    sctx.fillStyle = '#ffe6ee'; sctx.font = 'bold 62px Georgia, serif'; sctx.textAlign = 'center';
+    sctx.fillText('WELCOME TO OUR WORLD', 512, 130);
     const signTex = new THREE.CanvasTexture(signCanvas);
     signTex.colorSpace = THREE.SRGBColorSpace;
     signTex.anisotropy = maxAniso;
-    const signBoard = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 2.15), new THREE.MeshBasicMaterial({ map: signTex }));
-    signBoard.position.set(0, 9.8, 0.95);
+    const signBoard = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 1.9), new THREE.MeshBasicMaterial({ map: signTex }));
+    signBoard.position.set(0, 9.7, 0.95);
 
     villa.add(leftWing, rightWing, topArch, cornice, signBoard);
     villa.position.set(0, 0, 12);
     scene.add(villa);
+
+    // Entrance Flowers
+    scene.add(createFlowerPot(-3.2, 13.8, 1.25));
+    scene.add(createFlowerPot(3.2, 13.8, 1.25));
 
     // Side walls inside museum corridor
     const sideWallGeo = new THREE.BoxGeometry(0.5, 8.2, 58);
@@ -274,30 +300,58 @@
     const rWall = new THREE.Mesh(sideWallGeo, wallMat); rWall.position.set(7.2, 4.1, -17);
     scene.add(lWall, rWall);
 
-    // Cozy Glowing Orbs along ceiling
-    for (let z = 6; z >= -40; z -= 8) {
-      const orb = new THREE.Mesh(
-        new THREE.SphereGeometry(0.28, 16, 16),
-        new THREE.MeshBasicMaterial({ color: 0xffe0ea })
-      );
-      orb.position.set(0, 7.2, z);
-      scene.add(orb);
+    // Decorative Flowers lining both sides inside the museum
+    for (let z = 7; z >= -39; z -= 5.2) {
+      scene.add(createFlowerPot(-2.85, z, 0.95));
+      scene.add(createFlowerPot(2.85, z, 0.95));
     }
 
-    // Floating Rose Sparkles
-    const pCount = 260;
+    // Fairy String Lights & Warm Glowing Orbs
+    const bulbGeo = new THREE.SphereGeometry(0.085, 8, 8);
+    const bulbMatWarm = new THREE.MeshBasicMaterial({ color: 0xffe4b5 });
+    const bulbMatPink = new THREE.MeshBasicMaterial({ color: 0xffc2d4 });
+
+    for (let z = 8; z >= -40; z -= 6.5) {
+      // Center chandelier orb
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffe6ef }));
+      orb.position.set(0, 7.1, z);
+      scene.add(orb);
+
+      // Hanging fairy-light arches across ceiling
+      for (let i = -8; i <= 8; i++) {
+        const x = i * 0.85;
+        const sag = 6.9 - Math.cos((i / 8) * Math.PI * 0.5) * 0.9;
+        const b = new THREE.Mesh(bulbGeo, i % 2 === 0 ? bulbMatWarm : bulbMatPink);
+        b.position.set(x, sag, z);
+        scene.add(b);
+      }
+    }
+
+    // Side wall vertical flower garlands & lights
+    for (let z = 6; z >= -40; z -= 7) {
+      [-6.85, 6.85].forEach(x => {
+        for (let y = 1.5; y <= 6.2; y += 0.95) {
+          const glow = new THREE.Mesh(bulbGeo, bulbMatWarm);
+          glow.position.set(x, y, z);
+          scene.add(glow);
+        }
+      });
+    }
+
+    // Floating Rose Sparkles & Petals
+    const pCount = 460;
     const pPos = new Float32Array(pCount * 3);
     for (let i = 0; i < pCount; i++) {
-      pPos[i * 3] = (Math.random() - 0.5) * 14;
-      pPos[i * 3 + 1] = 0.5 + Math.random() * 7;
-      pPos[i * 3 + 2] = 16 - Math.random() * 62;
+      pPos[i * 3] = (Math.random() - 0.5) * 13.5;
+      pPos[i * 3 + 1] = 0.4 + Math.random() * 7.2;
+      pPos[i * 3 + 2] = 17 - Math.random() * 64;
     }
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const sparkles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xffd1e0, size: 0.09, transparent: true, opacity: 0.78 }));
+    const sparkles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xffc6d9, size: 0.11, transparent: true, opacity: 0.85 }));
     scene.add(sparkles);
 
-    // --- Couple Avatars (Rohit & Bebu) ---
+    // --- Couple Avatars ---
     const couple = new THREE.Group();
     function makeAvatar(outfitColor, hairColor) {
       const g = new THREE.Group();
@@ -320,7 +374,8 @@
     const frameMeshes = [];
     const loader = new THREE.TextureLoader();
 
-    function makePlaceholder(idx, title) {
+    function makePlaceholder(idx) {
+      const mem = MEMORIES[Math.floor(idx / 2)];
       const c = document.createElement('canvas');
       c.width = 1024; c.height = 768;
       const ctx = c.getContext('2d');
@@ -328,10 +383,10 @@
       g.addColorStop(0, '#5e2338'); g.addColorStop(1, '#261018');
       ctx.fillStyle = g; ctx.fillRect(0, 0, 1024, 768);
       ctx.strokeStyle = '#f2ce8d'; ctx.lineWidth = 14; ctx.strokeRect(24, 24, 976, 720);
-      ctx.fillStyle = '#ffeaf0'; ctx.font = 'bold 52px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText(title, 512, 370);
+      ctx.fillStyle = '#ffeaf0'; ctx.font = 'bold 46px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText(mem.label, 512, 360);
       ctx.fillStyle = '#f2ce8d'; ctx.font = '28px sans-serif';
-      ctx.fillText(`assets/photo-${idx + 1}.jpg`, 512, 430);
+      ctx.fillText(`assets/photo-${idx + 1}.jpg`, 512, 420);
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
@@ -342,7 +397,7 @@
       const z = 4 - i * 5.2;
       const group = new THREE.Group();
       const border = new THREE.Mesh(new THREE.BoxGeometry(3.45, 2.65, 0.16), trimGoldMat);
-      const artMat = new THREE.MeshBasicMaterial({ map: makePlaceholder(i, MEMORIES[i].title) });
+      const artMat = new THREE.MeshBasicMaterial({ map: makePlaceholder(i) });
       const art = new THREE.Mesh(new THREE.PlaneGeometry(3.08, 2.28), artMat);
       art.position.z = 0.095;
       group.add(border, art);
@@ -351,7 +406,6 @@
       scene.add(group);
       frameMeshes.push({ group, artMat, z, side });
 
-      // Load crisp high-res photo from assets/
       loader.load(
         `assets/photo-${i + 1}.jpg`,
         tex => {
@@ -365,51 +419,93 @@
       );
     }
 
-    // --- 2027 Finale Wall ---
+    // --- Decorated New Year Finale Wall (Flowers + Lights + Exact Message) ---
     const fc = document.createElement('canvas');
-    fc.width = 1280; fc.height = 640;
+    fc.width = 1600; fc.height = 980;
     const fctx = fc.getContext('2d');
-    const fg = fctx.createLinearGradient(0, 0, 1280, 640);
-    fg.addColorStop(0, '#47182a'); fg.addColorStop(1, '#260d17');
-    fctx.fillStyle = fg; fctx.fillRect(0, 0, 1280, 640);
-    fctx.strokeStyle = '#f2ce8d'; fctx.lineWidth = 14; fctx.strokeRect(28, 28, 1224, 584);
-    fctx.fillStyle = '#ffe5ed'; fctx.font = 'bold 78px Georgia, serif'; fctx.textAlign = 'center';
-    fctx.fillText('Happy New Year 2027', 640, 210);
-    fctx.fillStyle = '#f7c2d2'; fctx.font = '42px sans-serif';
-    fctx.fillText(`${PARTNER_1} & ${PARTNER_2}`, 640, 290);
-    fctx.fillStyle = '#fff0f5'; fctx.font = '30px sans-serif';
-    const words = FINALE_MESSAGE.split(' ');
-    let line = '', y = 390;
-    for (const w of words) {
-      if (fctx.measureText(line + w + ' ').width > 1060) { fctx.fillText(line, 640, y); line = w + ' '; y += 44; }
-      else line += w + ' ';
+    const fg = fctx.createLinearGradient(0, 0, 1600, 980);
+    fg.addColorStop(0, '#4f192d'); fg.addColorStop(0.5, '#33101e'); fg.addColorStop(1, '#260a15');
+    fctx.fillStyle = fg; fctx.fillRect(0, 0, 1600, 980);
+
+    // Glowing double border
+    fctx.strokeStyle = '#f2ce8d'; fctx.lineWidth = 14; fctx.strokeRect(28, 28, 1544, 924);
+    fctx.strokeStyle = 'rgba(255, 196, 214, 0.7)'; fctx.lineWidth = 4; fctx.strokeRect(52, 52, 1496, 876);
+
+    // Flower & light border emojis
+    fctx.font = '40px sans-serif'; fctx.textAlign = 'center';
+    fctx.fillText('🌸 ✨ 🌹 💖 ✨ 🌸 🌹 💖 ✨ 🌸 🌹 💖 ✨ 🌸', 800, 108);
+    fctx.fillText('🌸 ✨ 🌹 💖 ✨ 🌸 🌹 💖 ✨ 🌸 🌹 💖 ✨ 🌸', 800, 902);
+
+    // Main Heading
+    fctx.fillStyle = '#ffe5ed'; fctx.font = 'bold 62px Georgia, serif';
+    fctx.fillText('Happy New Year My Sweetheart', 800, 198);
+    fctx.fillStyle = '#f7c2d2'; fctx.font = 'bold 46px Georgia, serif';
+    fctx.fillText('My Bebu, Meri Sabkuch 💖✨', 800, 260);
+
+    // Word-wrap helper
+    function drawWrapped(text, yStart, maxWidth, lineHeight, font, color) {
+      fctx.font = font; fctx.fillStyle = color;
+      const words = text.split(' ');
+      let line = '', y = yStart;
+      for (const w of words) {
+        if (fctx.measureText(line + w + ' ').width > maxWidth) {
+          fctx.fillText(line.trim(), 800, y); line = w + ' '; y += lineHeight;
+        } else { line += w + ' '; }
+      }
+      if (line.trim()) fctx.fillText(line.trim(), 800, y);
+      return y + lineHeight;
     }
-    fctx.fillText(line, 640, y);
+
+    let nextY = 345;
+    nextY = drawWrapped(
+      'Yeh sirf saal badal raha hai, mera tere liye pyaar kabhi nahi badlega samjhi bebu, aur tu haste aur muskurate hue pyaari lagti hai.',
+      nextY, 1340, 52, '34px sans-serif', '#fff2f6'
+    );
+    nextY += 20;
+    nextY = drawWrapped(
+      'And bebu ko bahut saari puchhi aur pyaar... I love you so muchhhhhh my love! ❤️😘💋💖',
+      nextY, 1340, 54, 'bold 36px sans-serif', '#ffd1e1'
+    );
+    nextY += 20;
+    nextY = drawWrapped(
+      'And you know baby, tujhe dekhne se mera poora din ban jaata hai.',
+      nextY, 1340, 52, '34px sans-serif', '#fff2f6'
+    );
+    nextY += 26;
+    drawWrapped(
+      'Aur phir se ek baar meri baby ko naye saal ki bahut bahut hardik shubhkamnayein! 🎉🥳💖🌹✨',
+      nextY, 1340, 54, 'bold 36px sans-serif', '#f2ce8d'
+    );
+
     const fTex = new THREE.CanvasTexture(fc);
     fTex.colorSpace = THREE.SRGBColorSpace;
     fTex.anisotropy = maxAniso;
-    const finaleWall = new THREE.Mesh(new THREE.PlaneGeometry(10.2, 5.1), new THREE.MeshBasicMaterial({ map: fTex }));
-    finaleWall.position.set(0, 3.1, -43.5);
+    const finaleWall = new THREE.Mesh(new THREE.PlaneGeometry(11.6, 7.1), new THREE.MeshBasicMaterial({ map: fTex }));
+    finaleWall.position.set(0, 3.85, -43.5);
     scene.add(finaleWall);
+
+    // Extra flowers flanking the Finale wall
+    scene.add(createFlowerPot(-5.4, -42.2, 1.35));
+    scene.add(createFlowerPot(5.4, -42.2, 1.35));
 
     // --- State & Controls ---
     let inside = false;
-    let currentStop = -1;
+    let currentFrame = 0;
     let isFinale = false;
     let targetX = 0, targetZ = 17;
     const activeKeys = new Set();
 
     function updateCaption() {
       if (isFinale) {
-        document.getElementById('cap-date').textContent = 'Finale · 2027';
-        document.getElementById('cap-title').textContent = `${PARTNER_1} & ${PARTNER_2}`;
-        document.getElementById('cap-text').textContent = FINALE_MESSAGE;
+        document.getElementById('cap-date').textContent = 'Happy New Year · For My Bebu 💖';
+        document.getElementById('cap-title').textContent = 'UdyanshiRohit Raghav 💖';
+        document.getElementById('cap-text').textContent = 'I love you so muchhhhhh my love! ❤️😘💋';
         return;
       }
-      const idx = Math.max(0, currentStop);
-      document.getElementById('cap-date').textContent = `${MEMORIES[idx].date} · ${idx + 1} of 8`;
-      document.getElementById('cap-title').textContent = MEMORIES[idx].title;
-      document.getElementById('cap-text').textContent = MEMORIES[idx].caption;
+      const mem = MEMORIES[Math.floor(currentFrame / 2)];
+      document.getElementById('cap-date').textContent = mem.label;
+      document.getElementById('cap-title').textContent = mem.title;
+      document.getElementById('cap-text').textContent = mem.caption;
     }
 
     // Audio (assets/song.mp3)
@@ -436,7 +532,7 @@
       inside = true;
       entranceUI.classList.add('hidden');
       hud.classList.remove('hidden-hud');
-      currentStop = 0; isFinale = false;
+      currentFrame = 0; isFinale = false;
       targetX = frameMeshes[0].side * -0.5;
       targetZ = frameMeshes[0].z + 4.3;
       updateCaption();
@@ -449,22 +545,22 @@
       targetX = 0; targetZ = 17;
     });
 
-    // Walk → next memory
+    // Walk → next frame (memory changes every 2 photos)
     document.getElementById('btn-walk').addEventListener('click', () => {
       isFinale = false;
-      currentStop = (currentStop + 1) % 8;
-      targetX = frameMeshes[currentStop].side * -0.5;
-      targetZ = frameMeshes[currentStop].z + 4.3;
+      currentFrame = (currentFrame + 1) % 8;
+      targetX = frameMeshes[currentFrame].side * -0.5;
+      targetZ = frameMeshes[currentFrame].z + 4.3;
       updateCaption();
     });
 
     document.getElementById('btn-finale').addEventListener('click', () => {
       isFinale = true;
-      targetX = 0; targetZ = -35.8;
+      targetX = 0; targetZ = -34.2;
       updateCaption();
     });
 
-    // Game-style D-pad & Keyboard bindings
+    // Game-style D-pad & Keyboard
     function bindHold(id, code) {
       const el = document.getElementById(id);
       const start = e => { e.preventDefault(); activeKeys.add(code); };
@@ -504,7 +600,7 @@
     function animate() {
       requestAnimationFrame(animate);
       t += 0.04;
-      sparkles.rotation.y += 0.0005;
+      sparkles.rotation.y += 0.0006;
 
       const manual = inside && activeKeys.size > 0;
       if (manual) {
@@ -514,7 +610,7 @@
         if (activeKeys.has('left')) couple.position.x -= speed;
         if (activeKeys.has('right')) couple.position.x += speed;
         couple.position.x = THREE.MathUtils.clamp(couple.position.x, -3.5, 3.5);
-        couple.position.z = THREE.MathUtils.clamp(couple.position.z, -37.5, 10);
+        couple.position.z = THREE.MathUtils.clamp(couple.position.z, -36, 10);
         targetX = couple.position.x;
         targetZ = couple.position.z;
       } else {
